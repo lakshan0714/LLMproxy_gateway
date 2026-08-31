@@ -3,3 +3,26 @@ model_list:
     litellm_params:
       model: openai/gpt-4o-mini
       api_key: os.environ/OPENAI_API_KEY
+      timeout: 1  # TEMP for Phase 5/6/7 test — forces every real call to time out. Revert to 10 after.
+
+  - model_name: cheap-model
+    litellm_params:
+      model: deepseek/deepseek-v4-flash
+      api_key: os.environ/DEEPSEEK_API_KEY
+
+  - model_name: balanced-model
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: balanced-model
+    litellm_params:
+      model: openai/gpt-5-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+router_settings:
+  num_retries: 2      # Phase 5: max retry attempts before giving up
+  timeout: 10          # Phase 7: default per-request timeout (seconds) for deployments that don't set their own
+
+litellm_settings:
+  fallbacks: [{"fast-model": ["cheap-model"]}]   # Phase 6: if fast-model exhausts retries, try cheap-model
