@@ -12,7 +12,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="http://localhost:4000",
-    api_key="sk-anything",  # no auth enforced yet (that's Phase 8)
+    api_key="sk-lR7umiOVAiYYAcifx204ng",  # the 'team-b' virtual key from Phase 8
 )
 
 MODEL = "fast-model"  # the alias defined in litellm_config.yaml
@@ -165,10 +165,10 @@ def load_balance_test(n=500):
 
 
 if __name__ == "__main__":
-    # basic_request()
+     #basic_request()
     # temperature_and_max_tokens()
     # streaming_request()
     # error_handling()
     # deepseek()
     # balanced_model_queries()
-    load_balance_test(200)
+     load_balance_test(200)

@@ -22,7 +22,11 @@ model_list:
 
 router_settings:
   num_retries: 2      # Phase 5: max retry attempts before giving up
-  timeout: 10          # Phase 7: default per-request timeout (seconds) for deployments that don't set their own
+  timeout: 10          
 
 litellm_settings:
   fallbacks: [{"fast-model": ["cheap-model"]}]   # Phase 6: if fast-model exhausts retries, try cheap-model
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
